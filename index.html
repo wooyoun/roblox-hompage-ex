@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Style Homepage</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            500: '#64748b',
+                            400: '#94a3b8',
+                            100: '#f1f5f9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- React & ReactDOM (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel (JSX 변환용) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* 기본 여백 제거 및 배경색 설정 */
+        body { margin: 0; background-color: #020617; }
+        
+        /* 글래스모피즘(유리 효과) 핵심 CSS */
+        .glass-card {
+            background-color: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 헤더 전용 유리 효과 */
+        .header-glass {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #334155;
+        }
+    </style>
+</head>
+<body class="text-slate-100 bg-slate-950">
+
+    <!-- React 화면이 그려질 영역 -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // 1. 사용할 임시 게임 데이터
+        const gameList = [
+            { id: 1, title: "입양하세요!", likes: "98%", users: "1.2M", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=300&h=168&fit=crop" },
+            { id: 2, title: "블록스 프루츠", likes: "96%", users: "900K", img: "https://images.unsplash.com/photo-1627856013091-fed6e4e09d11?q=80&w=300&h=168&fit=crop" },
+            { id: 3, title: "타워 오브 헬", likes: "99%", users: "500K", img: "https://images.unsplash.com/photo-1638206118012-1ce8a03ca22a?q=80&w=300&h=168&fit=crop" },
+            { id: 4, title: "베드워즈", likes: "95%", users: "300K", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=300&h=168&fit=crop" },
+            { id: 5, title: "머더 미스터리 2", likes: "97%", users: "450K", img: "https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?q=80&w=300&h=168&fit=crop" },
+            { id: 6, title: "자연재해 서바이벌", likes: "92%", users: "150K", img: "https://images.unsplash.com/photo-1580130089855-6625805466c1?q=80&w=300&h=168&fit=crop" },
+            { id: 7, title: "벌떼 시뮬레이터", likes: "94%", users: "200K", img: "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?q=80&w=300&h=168&fit=crop" },
+            { id: 8, title: "차량 시뮬레이터", likes: "89%", users: "85K", img: "https://images.unsplash.com/photo-1592862021183-149b2de21469?q=80&w=300&h=168&fit=crop" },
+        ];
+
+        // 2. 상단 헤더 컴포넌트
+        const Header = () => (
+            <header className="fixed top-0 left-0 right-0 h-16 z-50 header-glass flex items-center justify-between px-6">
+                {/* 상표(로고) 부분 */}
+                <div className="text-xl font-bold text-slate-100 flex items-center gap-3 cursor-pointer">
+                    <div className="w-8 h-8 bg-blue-500 rounded-md shadow-lg shadow-blue-500/50 flex items-center justify-center">
+                        <span className="text-white text-sm">R</span>
+                    </div>
+                    <span>Roblox Clone</span>
+                </div>
+                
+                {/* 검색 입력창 */}
+                <div className="relative w-full max-w-lg hidden md:block">
+                    <input 
+                        type="text" 
+                        placeholder="경험, 아바타, 사용자 검색" 
+                        className="w-full h-10 px-4 pl-11 bg-slate-900/80 border border-slate-700 rounded-lg text-sm text-slate-100 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:bg-slate-900 outline-none transition-all duration-300" 
+                    />
+                    <span className="absolute left-3 top-2 text-slate-400 text-lg">🔍</span>
+                </div>
+
+                {/* 사용자 프로필 */}
+                <div className="flex items-center gap-4 cursor-pointer">
+                    <span className="text-slate-200 text-sm font-medium hover:text-white transition">김블록님</span>
+                    <img src="https://ui-avatars.com/api/?name=K&background=0D8ABC&color=fff" alt="프로필 사진" className="w-9 h-9 rounded-full border-2 border-slate-700 hover:border-blue-400 transition" />
+                </div>
+            </header>
+        );
+
+        // 3. 개별 게임 카드 컴포넌트
+        const GameCard = ({ game }) => (
+            <div className="glass-card rounded-2xl overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-blue-900/20 hover:border-slate-600 transition-all duration-300">
+                {/* 이미지 박스 */}
+                <div className="relative aspect-video overflow-hidden">
+                    <img src={game.img} alt={game.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    
+                    {/* 이미지 위에 덮는 어두운 그라데이션 */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent"></div>
+                    
+                    {/* 마우스 올렸을 때 나타나는 초록색 플레이 버튼 */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/50 pl-1">
+                            <span className="text-white text-xl">▶</span>
+                        </div>
+                    </div>
+                </div>
+                
+                {/* 게임 정보(제목, 좋아요, 유저 수) */}
+                <div className="p-4 flex flex-col gap-2">
+                    <h3 className="font-bold text-slate-100 truncate text-lg group-hover:text-blue-400 transition-colors">{game.title}</h3>
+                    <div className="flex items-center justify-between text-xs font-medium text-slate-400">
+                        <div className="flex items-center gap-3">
+                            <span className="flex items-center gap-1 text-green-400">
+                                <span>👍</span> {game.likes}
+                            </span>
+                            <span className="flex items-center gap-1">
+                                <span>👤</span> {game.users}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // 4. 전체 화면을 묶어주는 메인 컴포넌트
+        const App = () => (
+            <div className="min-h-screen pt-24 pb-12">
+                <Header />
+                
+                {/* 메인 내용이 들어가는 구역 */}
+                <main className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+                    
+                    {/* 최상단 큰 메인 배너 */}
+                    <section className="glass-card rounded-3xl overflow-hidden relative flex items-end min-h-[300px] p-8 md:p-12">
+                        {/* 배너 배경 이미지 */}
+                        <div className="absolute inset-0 z-0">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&h=400&fit=crop" className="w-full h-full object-cover opacity-30" alt="배너 배경" />
+                            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/80 to-transparent"></div>
+                        </div>
+                        
+                        {/* 배너 텍스트 및 버튼 */}
+                        <div className="relative z-10 max-w-2xl">
+                            <span className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-bold border border-blue-500/30 mb-4 inline-block">추천 게임</span>
+                            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">에픽 블록 시티</h1>
+                            <p className="text-slate-300 text-lg mb-6 line-clamp-2">도시를 탐험하고, 나만의 집을 짓고, 전 세계 수백만 명의 플레이어와 함께 새로운 모험을 시작하세요.</p>
+                            <button className="bg-white text-slate-900 px-6 py-3 rounded-lg font-bold hover:bg-slate-200 transition flex items-center gap-2">
+                                <span className="text-green-600">▶</span> 바로 플레이
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* 게임 카드 목록 영역 */}
+                    <section>
+                        <div className="flex items-center justify-between mb-8">
+                            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                                <span>🔥</span> 인기 상승 중인 경험
+                            </h2>
+                            <a href="#" className="text-sm font-semibold text-blue-500 hover:text-blue-400 hover:underline transition">모두 보기 ›</a>
+                        </div>
+                        
+                        {/* 카드들을 바둑판 형태로 정렬 (반응형: 모바일 1칸, 태블릿 2칸, PC 4칸) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {gameList.map(game => (
+                                <GameCard key={game.id} game={game} />
+                            ))}
+                        </div>
+                    </section>
+                
+                </main>
+            </div>
+        );
+
+        // React 연결하여 시작
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
