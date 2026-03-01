@@ -1,0 +1,24 @@
+/* 기본 여백 제거 및 배경색 설정 */
+body { margin: 0; background-color: #020617; }
+
+/* 글래스모피즘(유리 효과) 핵심 CSS */
+.glass-card {
+    background-color: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); /* Safari 지원 */
+    border: 1px solid #334155;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* 헤더 전용 유리 효과 */
+.header-glass {
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #334155;
+}
+
+/* 스크롤바 감추기 (가로 스크롤 영역용) */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
