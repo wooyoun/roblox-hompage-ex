@@ -22,7 +22,22 @@ const categories = [
     { id: 8, name: "오비(Obby)", icon: "🏃" },
 ];
 
-// 3. 브라우저가 화면을 모두 불러온 후 코드를 실행합니다.
+// 3. 공지사항 및 커뮤니티 게시물의 가짜 데이터
+const noticeData = [
+    { id: 1, title: "[필독] 새로운 서비스 이용 약관 안내", date: "2026.03.01", isNew: true },
+    { id: 2, title: "이번 주말 경험치 2배 이벤트 안내!", date: "2026.02.28", isNew: true },
+    { id: 3, title: "버그 수정 및 서버 안정화 작업 완료", date: "2026.02.25", isNew: false },
+    { id: 4, title: "신규 크리에이터 프로그램 안내", date: "2026.02.20", isNew: false },
+];
+
+const communityData = [
+    { id: 1, title: "입양하세요! 펫 교환 구합니다ㅠㅠ", author: "초보유저", comments: 12 },
+    { id: 2, title: "무서운 게임 추천해주세요!", author: "공포매니아", comments: 45 },
+    { id: 3, title: "타워 오브 헬 마의 구간 통과하는 법", author: "고인물", comments: 8 },
+    { id: 4, title: "오늘 같이 액션 게임 파티 맺으실 분~", author: "액션짱", comments: 23 },
+];
+
+// 4. 브라우저가 화면을 모두 불러온 후 코드를 실행합니다.
 document.addEventListener("DOMContentLoaded", () => {
     // 추천 카테고리 HTML 생성하여 넣기
     const categoryContainer = document.getElementById("category-container");
@@ -64,6 +79,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             </div>
+        `).join('');
+    }
+
+    // 공지사항 데이터 렌더링
+    const noticeBoard = document.getElementById("notice-board");
+    if (noticeBoard) {
+        noticeBoard.innerHTML = noticeData.map(notice => `
+            <li class="group cursor-pointer flex flex-col gap-1 w-full rounded-lg hover:bg-slate-800/50 p-2 transition-colors -mx-2">
+                <div class="flex items-center gap-2">
+                    ${notice.isNew ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">NEW</span>' : ''}
+                    <h3 class="text-sm font-medium text-slate-200 group-hover:text-white transition truncate flex-1">${notice.title}</h3>
+                </div>
+                <span class="text-xs text-slate-500">${notice.date}</span>
+            </li>
+        `).join('');
+    }
+
+    // 커뮤니티 데이터 렌더링
+    const communityBoard = document.getElementById("community-board");
+    if (communityBoard) {
+        communityBoard.innerHTML = communityData.map(post => `
+             <li class="group cursor-pointer flex flex-col gap-1 w-full rounded-lg hover:bg-slate-800/50 p-2 transition-colors -mx-2">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="text-sm font-medium text-slate-200 group-hover:text-blue-400 transition truncate flex-1">${post.title}</h3>
+                    <div class="flex items-center gap-1 text-xs text-slate-400 whitespace-nowrap bg-slate-900 px-2 py-0.5 rounded-full border border-slate-700">
+                        <span>💬</span> ${post.comments}
+                    </div>
+                </div>
+                <span class="text-xs text-slate-500">작성자: ${post.author}</span>
+            </li>
         `).join('');
     }
 });
