@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카테고리 - Roblox Style</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            500: '#64748b',
+                            400: '#94a3b8',
+                            100: '#f1f5f9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 외부 스타일 연동 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="text-slate-100 bg-slate-950">
+
+    <div class="min-h-screen pt-24 pb-12">
+        <!-- 상단 헤더 영역 -->
+        <header class="fixed top-0 left-0 right-0 h-16 z-50 header-glass flex items-center justify-between px-6">
+            <a href="index.html"
+                class="text-xl font-bold text-slate-100 flex items-center gap-3 hover:opacity-80 transition">
+                <div
+                    class="w-8 h-8 bg-blue-500 rounded-md shadow-lg shadow-blue-500/50 flex items-center justify-center">
+                    <span class="text-white text-sm">R</span>
+                </div>
+                <span>Roblox Clone</span>
+            </a>
+
+            <div class="flex items-center gap-4 cursor-pointer">
+                <span class="text-slate-200 text-sm font-medium hover:text-white transition">김블록님</span>
+                <img src="https://ui-avatars.com/api/?name=K&background=0D8ABC&color=fff" alt="프로필 사진"
+                    class="w-9 h-9 rounded-full border-2 border-slate-700 hover:border-blue-400 transition" />
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+
+            <!-- 상단 뒤로가기 및 카테고리 제목 영역 -->
+            <section class="flex flex-col gap-4 border-b border-slate-800 pb-8">
+                <a href="index.html"
+                    class="text-slate-400 hover:text-white flex items-center gap-2 w-fit transition-colors">
+                    ← 홈으로 돌아가기
+                </a>
+
+                <!-- 스크립트로 제목이 들어갈 부분 -->
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-3xl shadow-lg border border-slate-700"
+                        id="cat-icon">🎮</div>
+                    <h1 class="text-4xl font-extrabold text-white" id="cat-title">카테고리 이름</h1>
+                </div>
+                <p class="text-slate-400 text-lg" id="cat-desc">이 카테고리의 인기 게임들을 모아보았습니다.</p>
+            </section>
+
+            <!-- 해당 카테고리 게임 리스트 -->
+            <section>
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        실시간 인기 급상승
+                    </h2>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold hover:bg-blue-500 transition">인기순</button>
+                        <button
+                            class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-sm font-bold hover:bg-slate-700 transition">최신순</button>
+                    </div>
+                </div>
+
+                <!-- 스크립트(category.js)에서 분류된 게임 데이터가 들어갑니다 -->
+                <div id="category-game-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 로딩 중 표시 -->
+                    <div class="col-span-full py-20 text-center text-slate-500">
+                        게임을 불러오는 중...
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 스크립트 데이터 공유를 위해 script.js와 category.js 모두 연동 -->
+    <script src="script.js"></script>
+    <script src="category.js"></script>
+</body>
+
+</html>

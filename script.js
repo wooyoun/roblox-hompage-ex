@@ -26,19 +26,19 @@ const categories = [
 document.addEventListener("DOMContentLoaded", () => {
     // 추천 카테고리 HTML 생성하여 넣기
     const categoryContainer = document.getElementById("category-container");
-    if(categoryContainer) {
+    if (categoryContainer) {
         // map()을 이용해 각 데이터를 테일윈드 스타일을 입힌 버튼 HTML로 변환합니다.
         categoryContainer.innerHTML = categories.map(cat => `
-            <button class="glass-card flex items-center justify-center gap-2 px-5 py-3 rounded-xl whitespace-nowrap hover:-translate-y-1 hover:border-blue-400 group transition-all duration-300">
+            <a href="category.html?id=${cat.id}" class="glass-card flex items-center justify-center gap-2 px-5 py-3 rounded-xl whitespace-nowrap hover:-translate-y-1 hover:border-blue-400 group transition-all duration-300">
                 <span class="text-xl group-hover:scale-110 transition-transform">${cat.icon}</span>
                 <span class="font-semibold text-slate-200 group-hover:text-white transition-colors">${cat.name}</span>
-            </button>
+            </a>
         `).join('');
     }
 
     // 게임 카드 HTML 생성하여 넣기
     const gameContainer = document.getElementById("game-container");
-    if(gameContainer) {
+    if (gameContainer) {
         gameContainer.innerHTML = gameList.map(game => `
             <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-blue-900/20 hover:border-slate-600 transition-all duration-300">
                 <div class="relative aspect-video overflow-hidden">
